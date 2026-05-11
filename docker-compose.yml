@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo
+    container_name: mongodb_eshop
+    ports:
+      - "27017:27017"
+
+  streamlit:
+    image: python:3.11
+    container_name: streamlit_eshop
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8501:8501"
+    command: bash -c "pip install -r requirements.txt && streamlit run app.py --server.address 0.0.0.0"
+    depends_on:
+      - mongodb
